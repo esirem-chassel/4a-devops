@@ -150,3 +150,6 @@ Maintenant que vous êtes capables de réaliser le strict minimum coté Git, pas
 Ce joli site vous accompagnera sur cette excursion : https://learngitbranching.js.org/?locale=fr_FR
 
 **Appellez bien votre enseignant pour valider chaque "grande" partie ("Séquence d'introduction", "Montée en puissance" ...).**
+
+> [!Warning]
+> Nous verrons ensemble par la suite le concept de branche; gardez le site sous le coude, car s'il est possible que vous ayiez le temps de commencer, on continuera ensemble ultérieurement !
