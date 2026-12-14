@@ -66,6 +66,7 @@ Créez un répertoire de projet avec l'organisation suivante :
 
 ```text
 quadratic-solver/
+├── .gitignore
 ├── quadratic.py
 ├── tests/
 │   └── test_quadratic.py
@@ -129,6 +130,61 @@ Une fois le test réussi, on doit améliorer la structure du code :
 - factoriser les fonctionnalités communes
 
 Les tests doivent toujours réussir après cette étape.
+
+### 2.4. CI/CD
+
+Il est temps de mettre en place la CI/CD.
+Sur votre dépôt Github, activez un job de lancement des tests unitaires via l'ajout du fichier adéquat.
+
+<details>
+  <summary>Bloqué, genre pour de vrai ?</summary>
+
+Le fichier à ajouter se situe (pour rappel) dans `.github/workflows` et est souvent au format YAML.
+Exemple basique :
+
+```yml
+name: Tests Python
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Récupération du dépôt
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Installation de Python
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Installation des dépendances
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # Exécution des tests
+      - name: Run tests
+        run: pytest -v
+```
+  
+</details>
+
+> [!Tip]
+> Pourquoi ne pas inclure les venv sur la CI/CD ?
+> Parce que l'exécution via un runner se fait généralement sur Docker;
+> L'environnement étant déjà "jetable" et spécifique, pas besoin de créer un environnement virtuel.
 
 ---
 
