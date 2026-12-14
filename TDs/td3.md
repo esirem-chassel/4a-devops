@@ -39,6 +39,22 @@ Nous utiliserons `pytest` pour exécuter les tests.
 Plusieurs réponses sont envisageables, parmi `uv`.
 
 La réponse la plus simple et accessible est l'usage manuel de `venv` et d'un fichier `requirements.txt`.
+
+Pour rappel :
+
+**Créer un venv**
+
+`py -m venv .venv`
+
+**Activer un venv**
+
+Linux/Bash : `source .venv/bin/activate` ou `source .venv/Scripts/activate`  
+Windows : `.venv/Scripts/activate.ps1` après avoir [autorisé les scripts non-signés](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/set-executionpolicy?view=powershell-7.6)
+
+**Une fois le venv activé, installer tous les éléments nécessaires listés dans le `requirements.txt`**
+
+`pip install -r requirements.txt`
+
   
 </details>
 
